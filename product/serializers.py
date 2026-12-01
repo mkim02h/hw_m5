@@ -15,7 +15,7 @@ class CategoryDetailSerializer(serializers.ModelSerializer):
 class ProductListSerializer(serializers.ModelSerializer):
     class Meta:
         model = Product
-        fields = 'title price category'.split()
+        fields = 'title description price category'.split()
 
 class ProductDetailSerializer(serializers.ModelSerializer):
     class Meta:

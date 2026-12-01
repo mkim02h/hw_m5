@@ -11,7 +11,7 @@ class Category(models.Model):
 
 class Product(models.Model):
     title = models.CharField(max_length=255)
-    descriprion = models.TextField(null=True, blank=True)
+    description = models.TextField(null=True, blank=True)
     price = models.IntegerField()
     category = models.ForeignKey("Category", on_delete=models.CASCADE, null=True, related_name = 'products')
 
