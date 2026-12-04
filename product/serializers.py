@@ -1,5 +1,6 @@
 from rest_framework import serializers
 from .models import Category, Product, Review
+from rest_framework.exceptions import ValidationError
 
 # HW 1
 class CategoryListSerializer(serializers.ModelSerializer):
@@ -56,3 +57,32 @@ class CategorySerializer(serializers.ModelSerializer):
     class Meta:
         model = Category
         fields = 'id name product_count'.split()
+
+# HW 4
+class ProductValidateSerializer(serializers.Serializer):
+    title = serializers.CharField(min_length=1, max_length=255)
+    description = serializers.CharField(required=False)
+    price = serializers.DecimalField(max_digits=10, decimal_places=2)
+    category_id = serializers.IntegerField()
+
+    def validate_category_id(self, category_id):
+        try:
+            category = Category.objects.get(id=category_id)
+        except Category.DoesNotExist:
+            raise ValidationError('Category does not exist')
+        return category_id
+
+class CategoryValidateSerializer(serializers.Serializer):
+    name = serializers.CharField(min_length=2, max_length=255)
+
+class ReviewValidateSerializer(serializers.Serializer):
+    text = serializers.CharField(min_length=2, max_length=1000)
+    stars = serializers.FloatField(min_value=1, max_value=5)
+    product_id = serializers.IntegerField()
+
+    def validate_product_id(self, product_id):
+        try:
+            product = Product.objects.get(id=product_id)
+        except Product.DoesNotExist:
+            raise ValidationError('Product does not exist')
+        return product_id
